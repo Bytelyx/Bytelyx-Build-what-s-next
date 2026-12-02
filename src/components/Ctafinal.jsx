@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export default function Ctafinal() {
   const stageRef = useRef(null);
   const btnRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const s = stageRef.current;
@@ -35,6 +37,10 @@ export default function Ctafinal() {
     };
   }, []);
 
+  const handleContactClick = () => {
+    navigate('/contact');
+  };
+
   return (
     <section className="stage" id="stage" ref={stageRef}>
       <div className="core"></div>
@@ -50,7 +56,13 @@ export default function Ctafinal() {
           Tell us what you’re imagining. We’ll shape it into something refined, fast, and built to last.
         </p>
         <div className="r">
-          <button className="btn" id="btn" ref={btnRef}>
+          <button
+            type="button"
+            className="btn"
+            id="btn"
+            ref={btnRef}
+            onClick={handleContactClick}
+          >
             Start a project
             <span className="dot">
               <svg viewBox="0 0 24 24">

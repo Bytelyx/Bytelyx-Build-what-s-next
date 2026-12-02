@@ -34,7 +34,7 @@ export function Header() {
 
         {/* Brand Name */}
         <span className="bytelyx-header__brand-name whitespace-nowrap text-2xl font-extrabold tracking-wide transition-colors duration-300 sm:text-3xl">
-          ByteLyx
+          Bytelyx
         </span>
       </Link>
 

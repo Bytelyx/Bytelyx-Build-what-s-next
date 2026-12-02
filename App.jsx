@@ -43,7 +43,6 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#05070D] text-white font-sans selection:bg-[#7657FF] selection:text-white overflow-x-hidden">
-      
       {/* Subtle Ambient Radial Cursor Follower (Desktop only) */}
       {isPointerDevice && (
         <div
@@ -52,7 +51,8 @@ export default function App() {
             transform: `translate3d(${cursorPos.x - 250}px, ${cursorPos.y - 250}px, 0)`,
             width: '500px',
             height: '500px',
-            background: 'radial-gradient(circle, rgba(118, 87, 255, 0.15) 0%, rgba(54, 216, 245, 0.05) 45%, transparent 70%)',
+            background:
+              'radial-gradient(circle, rgba(118, 87, 255, 0.15) 0%, rgba(54, 216, 245, 0.05) 45%, transparent 70%)',
           }}
         />
       )}
@@ -89,7 +89,6 @@ export default function App() {
 
       {/* 10. Persistent Direct WhatsApp Quick Launcher */}
       <FloatingWhatsApp />
-
     </div>
   );
 }

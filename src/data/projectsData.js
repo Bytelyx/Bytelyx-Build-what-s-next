@@ -15,20 +15,18 @@ import solmareHero from '../assets/project-overview/solmare.png';
 export const projectsData = [
   // 01 — ANARA
   {
-    id: 'anara-govt-job-portal',
+    id: 'anara-skills-foundation',
     name: 'anara',
-    type: 'government',
-
-    titleEn: 'Anara - Karnataka Govt Job Portal',
-    categoryEn: 'Government Job Portal',
-    clientEn: 'ANARA',
+    type: 'nonprofit',
+    titleEn: 'Anara Skills Foundation',
+    categoryEn: 'Skill Development & EdTech Portal',
+    clientEn: 'Anara Skills Foundation',
     liveLink: 'https://www.anaraskills.org/',
     timelineEn: '3 Months',
     yearEn: '2025',
     accentColor: '#F3D999',
-
     descriptionEn:
-      'A government employment portal designed to help candidates discover Karnataka government job opportunities, explore recruitment information, and track application updates.',
+      'A national skill development and youth empowerment platform designed to identify and bridge skill gaps among unemployed and underserved youth across India, enhancing their employability.',
 
     bgColor: '#100D09',
     bgLight: '#D4AF7244',
@@ -38,61 +36,61 @@ export const projectsData = [
     heroGlowColor: 'rgba(243, 217, 153, 0.36)',
     heroLineColor: '#F3D999',
 
-    badgesEn: ['GovTech', 'Government Jobs', 'Career Portal'],
+    badgesEn: ['Skill Development', 'Social Impact', 'Youth Empowerment'],
 
     device: 'imac',
     isSecondBg: true,
 
     overviewEn:
-      'Anara provides a centralized platform for Karnataka government job opportunities, helping candidates discover vacancies and access recruitment-related information.',
+      'Anara Skills Foundation provides a centralized digital ecosystem to bridge skill gaps among unemployed and marginalized youth across India through market-relevant training, career guidance, and skill incentive programs.',
 
     modules: [
       {
-        titleEn: 'Job Discovery',
+        titleEn: 'Skill Development Programs',
         descEn:
-          'Explore government job opportunities and recruitment notifications in one place.',
+          'Explore sector-specific, high-demand training courses tailored to equip youth with job-ready competencies.',
       },
       {
-        titleEn: 'Advanced Job Search',
+        titleEn: 'Career Guidance & Mentorship',
         descEn:
-          'Find opportunities using district, category, and recruitment-related filters.',
+          'Access structured counselling and mentorship to help underserved learners make informed career choices.',
       },
       {
-        titleEn: 'Application Information',
+        titleEn: 'Volunteer & Candidate Onboarding',
         descEn:
-          'Access recruitment details, eligibility information, and application updates.',
+          'Streamlined registration workflows for volunteers and candidates with document verification and certificate management.',
       },
       {
-        titleEn: 'Kannada and English',
+        titleEn: 'Skill Incentive & Impact Tracking',
         descEn:
-          'Access localized information through Kannada and English language support.',
+          'Transparent recognition of certified beneficiaries, skill incentive disbursements, and real-world impact stories.',
       },
     ],
 
     outcomes: [
       {
-        stat: 'Centralized',
-        labelEn: 'Job Discovery',
+        stat: 'Pan-India',
+        labelEn: 'Skill Ecosystem',
         descEn:
-          'Centralized access to official Karnataka government recruitment notifications and updates.',
+          'Built to bridge employability gaps for unemployed and first-generation learners across India.',
       },
       {
-        stat: 'Bilingual',
-        labelEn: 'Language Support',
+        stat: 'Inclusive',
+        labelEn: 'Accessible Design',
         descEn:
-          'Accessible across both Kannada and English interfaces for candidates statewide.',
+          'Clean, intuitive navigation tailored for marginalized youth, volunteers, and training partners.',
       },
       {
-        stat: 'Accessible',
-        labelEn: 'Recruitment Information',
+        stat: 'Streamlined',
+        labelEn: 'Onboarding & Verification',
         descEn:
-          'Fast district and category filtering with clear eligibility and application workflows.',
+          'Simplified candidate enrollment, KYC document uploads, and certificate tracking workflows.',
       },
       {
-        stat: 'Reliable',
-        labelEn: 'High Availability',
+        stat: 'Impactful',
+        labelEn: 'Workforce Readiness',
         descEn:
-          'Engineered to stay responsive during peak recruitment surges.',
+          'Supports Anara’s mission of positioning India as a global leader in skilled workforce development.',
       },
     ],
   },

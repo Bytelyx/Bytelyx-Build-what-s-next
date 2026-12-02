@@ -17,11 +17,8 @@ export default function ScrollProgress() {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 right-0 h-[2px] z-50 pointer-events-none bg-transparent">
-      <div
-        className="h-full bg-gradient-to-r from-[#08085B] via-[#3027D9] to-[#5145FF] transition-all duration-75 origin-left"
-        style={{ width: `${scrollPercentage}%` }}
-      />
+    <div className="bytelyx-scroll-progress fixed top-0 left-0 right-0 h-[2px] z-50 pointer-events-none">
+      <div className="bytelyx-scroll-progress__bar h-full origin-left" style={{ '--scroll-progress': `${scrollPercentage}%` }}/>
     </div>
   );
 }

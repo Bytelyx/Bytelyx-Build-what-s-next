@@ -3,11 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import { ReadyToStart } from '../components/ReadyToStart';
+import Ctafinal from '../components/Ctafinal.jsx';
 import { projectsData } from '../data/projectsData';
 import lawish from '../assets/lawish.png';
-
-import './Projects.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,6 +14,23 @@ const FILTER_TABS = [
   { id: 'private', label: 'Private Projects' },
   { id: 'government', label: 'Government Projects' },
 ];
+
+// Page open ആകുമ്പോഴും navigate ചെയ്യുമ്പോഴും എപ്പോഴും top-ലേക്ക് കൊണ്ടുപോകുന്ന helper
+function forceScrollToTop() {
+  if (typeof window === 'undefined') return;
+
+  if ('scrollRestoration' in window.history) {
+    window.history.scrollRestoration = 'manual';
+  }
+
+  if (window.lenis && typeof window.lenis.scrollTo === 'function') {
+    window.lenis.scrollTo(0, { immediate: true, force: true });
+  }
+
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
 
 export function Projects() {
   const navigate = useNavigate();
@@ -36,17 +51,28 @@ export function Projects() {
   });
 
   const handleOpenProject = (projectName) => {
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
-    if (window.lenis && typeof window.lenis.scrollTo === 'function') {
-      window.lenis.scrollTo(0, { immediate: true, force: true });
-    }
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
+    forceScrollToTop();
     navigate(`/projects/view/${projectName}`);
   };
+
+  useEffect(() => {
+    forceScrollToTop();
+
+    const rafId = requestAnimationFrame(() => {
+      forceScrollToTop();
+      ScrollTrigger.refresh();
+    });
+
+    const timeoutId = setTimeout(() => {
+      forceScrollToTop();
+      ScrollTrigger.refresh();
+    }, 60);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(timeoutId);
+    };
+  }, []);
 
   // HERO GSAP ANIMATION
   useEffect(() => {
@@ -157,21 +183,21 @@ export function Projects() {
   }, [activeTab]);
 
   return (
-    <div className="projects-page">
+    <div className="bytelyx-projects">
       {/* 1. HERO SECTION */}
       <section
         className="relative isolate mx-auto w-full max-w-7xl overflow-hidden px-4 pt-4 text-center md:px-10 lg:px-8 lg:pt-6 xl:px-14 xl:pt-10 2xl:px-24 2.5xl:px-32 3xl:container 3xl:px-48"
         aria-label="Hero"
       >
-        <div className="pointer-events-none absolute -top-20 left-1/2 z-0 h-[500px] w-[700px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,_#20375699,_#05c5de00)] opacity-75 blur-[100px] md:w-[900px]" />
+        <div className="bytelyx-projects__hero-glow pointer-events-none absolute -top-20 left-1/2 z-0 h-[500px] w-[700px] -translate-x-1/2 rounded-full opacity-75 blur-[100px] md:w-[900px]" />
 
         <h1
           ref={heroHeadingRef}
           className="relative z-10 mx-auto w-full text-3xl font-medium leading-tight md:text-5xl lg:mb-2 lg:w-4/5 lg:text-5xl 2xl:text-7xl 3xl:mb-16 2.5xl:mb-12"
         >
-          <span className="block bg-gradient-to-b from-foreground-from via-white to-foreground-to bg-clip-text py-2 text-transparent">
+          <span className="bytelyx-projects__hero-title block bg-clip-text py-2 text-transparent">
             Solutions That{' '}
-            <span className="bg-gradient-to-r from-[#307FE2] to-[#05C3DE] bg-clip-text text-transparent">
+            <span className="bytelyx-home__accent-gradient bg-clip-text text-transparent">
               Deliver Results.
             </span>
           </span>
@@ -180,16 +206,16 @@ export function Projects() {
         <div className="group relative isolate space-y-6 py-4 pb-8 md:pb-10 lg:space-y-12 lg:py-8 lg:pb-12 3xl:space-y-16">
           <p
             ref={heroSubtitleRef}
-            className="relative z-10 mx-auto mb-6 max-w-2xl text-xs font-light leading-6 text-white/90 md:text-xl lg:mb-6 lg:text-base 3xl:mb-12"
+            className="bytelyx-projects__hero-subtitle relative z-10 mx-auto mb-6 max-w-2xl text-xs font-light leading-6 md:text-xl lg:mb-6 lg:text-base 3xl:mb-12"
           >
             From business automation platforms to consumer mobile apps, Bytelyx creates digital experiences that solve real-world challenges. Here’s a look at our work—and the impact it’s had.
           </p>
 
-          <div className="pointer-events-none absolute -bottom-36 left-1/2 z-0 size-40 -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,_#81a1f9_0%,_#6ac8ff_44%,_#6ee2fc_54%,_#245bf1_100%)] opacity-70 blur-2xl transition-transform duration-1000 group-hover:scale-125 lg:-bottom-40 lg:size-48 lg:blur-3xl xl:-bottom-80 xl:size-80 xl:blur-[100px]" />
+          <div className="bytelyx-projects__orb-circle pointer-events-none absolute -bottom-36 left-1/2 z-0 size-40 -translate-x-1/2 rounded-full opacity-70 blur-2xl transition-transform duration-1000 group-hover:scale-125 lg:-bottom-40 lg:size-48 lg:blur-3xl xl:-bottom-80 xl:size-80 xl:blur-[100px]" />
 
-          <div className="pointer-events-none absolute bottom-0 left-1/2 z-0 h-64 w-3/4 -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,_rgba(48,127,226,0.45)_0%,_rgba(5,195,222,0.25)_35%,_transparent_75%)] opacity-90 blur-[60px]" />
+          <div className="bytelyx-projects__orb-halo pointer-events-none absolute bottom-0 left-1/2 z-0 h-64 w-3/4 -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,_rgba(48,127,226,0.45)_0%,_rgba(5,195,222,0.25)_35%,_transparent_75%)] opacity-90 blur-[60px]" />
 
-          <div className="pointer-events-none absolute bottom-0 left-1/2 z-20 h-[2px] w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#6DA5FF] to-transparent shadow-[0_-2px_10px_rgba(80,150,255,0.4)]" />
+          <div className="bytelyx-projects__hero-line pointer-events-none absolute bottom-0 left-1/2 z-20 h-[2px] w-3/4 -translate-x-1/2" />
         </div>
       </section>
 
@@ -200,16 +226,16 @@ export function Projects() {
       >
         {/* Section Header */}
         <div className="m-auto flex flex-col items-center justify-center gap-2 text-center lg:gap-4 xl:gap-6">
-          <div className="bottomBorder flex items-center rounded-full border-t border-white/10 bg-[#0A1825] px-3 py-1">
-            <span className="me-2 size-1.5 rounded-full bg-gradient-to-t from-primary-from to-primary-to shadow-sm" />
-            <span className="bg-gradient-to-b from-[#307FE2] to-[#05C3DE] bg-clip-text py-1 text-[0.6rem] font-semibold text-transparent md:text-xs">
+          <div className="bytelyx-projects__eyebrow bottomBorder flex items-center rounded-full border-t px-3 py-1">
+            <span className="bytelyx-projects__eyebrow-dot me-2 size-1.5 rounded-full shadow-sm" />
+            <span className="bytelyx-home__accent-gradient bg-clip-text py-1 text-[0.6rem] font-semibold text-transparent md:text-xs">
               Our works
             </span>
           </div>
 
           {/* Project Category Filter */}
           <div
-            className="relative m-auto mt-4 flex w-fit rounded-full border border-white/15 bg-[#FFFFFF14] p-1.5 backdrop-blur-md"
+            className="bytelyx-projects__tabs relative m-auto mt-4 flex w-fit rounded-full border p-1.5 backdrop-blur-md"
             role="tablist"
             aria-label="Project categories"
           >
@@ -223,10 +249,8 @@ export function Projects() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`cursor-pointer rounded-full px-6 py-2 text-xs font-medium transition ${
-                    isActive
-                      ? 'bg-gradient-to-r from-[#307FE2] to-[#05C3DE] text-white shadow-md'
-                      : 'text-white/70 hover:text-white'
+                  className={`bytelyx-projects__tab cursor-pointer rounded-full px-6 py-2 text-xs font-medium transition ${
+                    isActive ? 'is-active shadow-md' : ''
                   }`}
                 >
                   {tab.label}
@@ -239,7 +263,7 @@ export function Projects() {
         {/* Sticky Stacking Project Cards - Exact Home Page Design */}
         <div ref={showcaseListRef} className="relative space-y-0">
           {filteredProjects.length === 0 ? (
-            <div className="projects-empty-state">
+            <div className="bytelyx-projects__empty">
               No projects found in this category.
             </div>
           ) : (
@@ -257,6 +281,7 @@ export function Projects() {
                   }
                 }}
                 className="
+                  bytelyx-projects__card
                   gsap-project-card
                   group
                   sticky
@@ -273,7 +298,6 @@ export function Projects() {
                   overflow-hidden
                   rounded-3xl
                   border
-                  border-white/10
                   pe-3
                   shadow-2xl
                   transition-all
@@ -285,17 +309,13 @@ export function Projects() {
                   lg:h-[82vh]
                 "
                 style={{
-                  backgroundColor: proj.bgColor,
+                  '--proj-bg': proj.bgColor,
+                  '--proj-light': proj.bgLight,
                   zIndex: idx + 1,
                 }}
               >
                 {/* Radial Center Glow */}
-                <div
-                  className="pointer-events-none absolute -z-10 h-full w-full opacity-70 blur-[5rem] transition duration-700 group-hover:opacity-100"
-                  style={{
-                    background: `radial-gradient(circle at center, ${proj.bgLight}, transparent)`,
-                  }}
-                />
+                <div className="bytelyx-projects__card-glow pointer-events-none absolute -z-10 h-full w-full opacity-70 blur-[5rem] transition duration-700 group-hover:opacity-100" />
 
                 {/* Decorative Stickers (Lawish / Sahab) */}
                 {proj.id === 'lawish' && (
@@ -360,13 +380,13 @@ export function Projects() {
                 </div>
 
                 {/* Glassmorphic Project Info Bar */}
-                <div className="absolute bottom-0 left-0 z-20 flex h-14 w-full items-center justify-between border-t border-white/10 bg-[#09090952] px-4 shadow-[0px_-2px_40px_0px_rgba(209,209,209,0),0px_-2px_10px_0px_rgba(217,217,217,0.11)] backdrop-blur-[22px] duration-700 ease-in-out md:h-20 md:px-6 lg:h-24 lg:translate-y-24 lg:group-hover:translate-y-0 xl:h-28 xl:px-8">
+                <div className="bytelyx-projects__bar absolute bottom-0 left-0 z-20 flex h-14 w-full items-center justify-between border-t px-4 backdrop-blur-[22px] duration-700 ease-in-out md:h-20 md:px-6 lg:h-24 lg:translate-y-24 lg:group-hover:translate-y-0 xl:h-28 xl:px-8">
                   <div className="min-w-0 space-y-1">
-                    <span className="block truncate bg-gradient-to-b from-foreground-from to-foreground-to bg-clip-text text-sm font-semibold text-transparent sm:text-lg md:text-2xl xl:text-3xl">
+                    <span className="bytelyx-projects__title block truncate bg-clip-text text-sm font-semibold text-transparent sm:text-lg md:text-2xl xl:text-3xl">
                       {proj.titleEn}
                     </span>
 
-                    <p className="text-[0.6rem] font-light text-white/70 sm:text-xs md:text-sm">
+                    <p className="bytelyx-projects__category text-[0.6rem] font-light sm:text-xs md:text-sm">
                       {proj.categoryEn}
                     </p>
                   </div>
@@ -375,7 +395,7 @@ export function Projects() {
                     {(proj.badgesEn || []).slice(0, 3).map((badge, bIdx) => (
                       <span
                         key={bIdx}
-                        className="hidden rounded-md border border-white/20 bg-white/5 px-3 py-1 text-xs font-medium text-white/90 lg:inline-block"
+                        className="bytelyx-projects__badge hidden rounded-md border px-3 py-1 text-xs font-medium lg:inline-block"
                       >
                         {badge}
                       </span>
@@ -389,7 +409,7 @@ export function Projects() {
       </section>
 
       {/* 5. READY TO START */}
-      <ReadyToStart />
+      <Ctafinal />
     </div>
   );
 }

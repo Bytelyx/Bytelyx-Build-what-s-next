@@ -4,46 +4,28 @@ import Logo from '../assets/logo-01.png';
 
 export function Footer() {
   return (
-    <footer className="relative grid grid-cols-2 gap-6 pt-20 md:grid-cols-3 lg:grid-cols-4 max-w-7xl mx-auto px-4 w-full">
-
-      {/* Col 1: ByteLyx Brand & Social */}
+    <footer className="bytelyx-footer relative grid grid-cols-2 gap-6 pt-20 md:grid-cols-3 lg:grid-cols-4 max-w-7xl mx-auto px-4 w-full">
+      {/* ByteLyx Brand & Social */}
       <div className="col-span-full text-center md:col-span-1 md:text-start">
-
         {/* Logo + Brand Name */}
-        <Link
-          to="/"
-          className="inline-flex items-center justify-center gap-3 mb-5 md:justify-start group transition-opacity hover:opacity-90"
-          aria-label="ByteLyx"
-        >
+        <Link to="/" className="bytelyx-footer__brand inline-flex items-center justify-center gap-3 mb-5 md:justify-start group transition-opacity hover:opacity-90" aria-label="ByteLyx">
           <img
             src={Logo}
             alt="ByteLyx Logo"
-            className="h-12 w-auto object-contain lg:h-14"
+            className="bytelyx-footer__logo h-12 w-auto object-contain lg:h-14"
           />
-
-          <span className="text-2xl font-bold tracking-wide text-white lg:text-3xl">
+          <span className="bytelyx-footer__brand-name text-2xl font-bold tracking-wide lg:text-3xl">
             ByteLyx
           </span>
         </Link>
-
-        <p className="mb-6 font-light text-sm text-[#818B95] leading-relaxed max-w-sm mx-auto md:mx-0">
+        <p className="bytelyx-footer__tagline mb-6 font-light text-sm leading-relaxed max-w-sm mx-auto md:mx-0">
           Empowering Business Success with Innovative Solutions, Where Excellence Meets Technology
         </p>
 
         {/* Social Links */}
-        <nav
-          className="flex justify-center gap-2.5 md:justify-start"
-          aria-label="Social media"
-        >
-
+        <nav className="flex justify-center gap-2.5 md:justify-start" aria-label="Social media">
           {/* WhatsApp */}
-          <a
-            href="https://wa.me/918592943588"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="WhatsApp"
-            className="hover:text-[#05C3DE] hover:border-[#307FE2]/40 flex size-10 items-center justify-center rounded-xl bg-[#15212C] border border-white/10 transition transform hover:-translate-y-0.5 text-white/80"
-          >
+          <a href="https://wa.me/918592943588" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="bytelyx-footer__social-link flex size-10 items-center justify-center rounded-xl border transition transform hover:-translate-y-0.5">
             <svg
               className="size-5 fill-current"
               viewBox="0 0 24 24"
@@ -54,13 +36,7 @@ export function Footer() {
           </a>
 
           {/* LinkedIn */}
-          <a
-            href="https://ae.linkedin.com/company/bytelyx"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="hover:text-[#05C3DE] hover:border-[#307FE2]/40 flex size-10 items-center justify-center rounded-xl bg-[#15212C] border border-white/10 transition transform hover:-translate-y-0.5 text-white/80"
-          >
+          <a href="https://ae.linkedin.com/company/bytelyx" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="bytelyx-footer__social-link flex size-10 items-center justify-center rounded-xl border transition transform hover:-translate-y-0.5">
             <svg
               className="size-5 fill-current"
               viewBox="0 0 24 24"
@@ -71,13 +47,7 @@ export function Footer() {
           </a>
 
           {/* Instagram */}
-          <a
-            href="https://www.instagram.com/bytelyx?mdxt=MXdpN2ZtbGhlcTZ1eA=="
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram"
-            className="hover:text-[#05C3DE] hover:border-[#307FE2]/40 flex size-10 items-center justify-center rounded-xl bg-[#15212C] border border-white/10 transition transform hover:-translate-y-0.5 text-white/80"
-          >
+          <a href="https://www.instagram.com/bytelyx?mdxt=MXdpN2ZtbGhlcTZ1eA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="bytelyx-footer__social-link flex size-10 items-center justify-center rounded-xl border transition transform hover:-translate-y-0.5">
             <svg
               className="size-5 fill-current"
               viewBox="0 0 24 24"
@@ -86,36 +56,29 @@ export function Footer() {
               <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm0 2h10c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3zm11 1.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" />
             </svg>
           </a>
-
         </nav>
       </div>
 
-      {/* Col 2 & 3: Quick Links & Services */}
+      {/* Quick Links & Services */}
       <div className="col-span-2 flex justify-around lg:px-10">
-
         {/* Quick Links */}
         <div>
           <h4 className="mb-4 text-xl font-bold md:text-2xl">
-            <span className="bg-gradient-to-b from-[#307FE2] to-[#05C3DE] bg-clip-text py-2 text-transparent">
+            <span className="bytelyx-footer__heading bg-clip-text py-2 text-transparent">
               Quick Links
             </span>
           </h4>
-
           <nav className="space-y-4 font-medium text-sm">
-            <Link to="/projects" className="hover:text-[#05C3DE] text-white/80 block transition">
+            <Link to="/projects" className="bytelyx-footer__nav-link block transition">
               Projects
             </Link>
-
-            <Link to="/services" className="hover:text-[#05C3DE] text-white/80 block transition">
+            <Link to="/services" className="bytelyx-footer__nav-link block transition">
               Services
             </Link>
-
-            <Link to="/process" className="hover:text-[#05C3DE] text-white/80 block transition">
+            <Link to="/process" className="bytelyx-footer__nav-link block transition">
               Process
             </Link>
-
-
-            <Link to="/contact" className="hover:text-[#05C3DE] text-white/80 block transition">
+            <Link to="/contact" className="bytelyx-footer__nav-link block transition">
               Contact us
             </Link>
           </nav>
@@ -124,50 +87,36 @@ export function Footer() {
         {/* Services */}
         <div>
           <h4 className="mb-4 text-xl font-bold md:text-2xl">
-            <span className="bg-gradient-to-b from-[#307FE2] to-[#05C3DE] bg-clip-text py-2 text-transparent">
+            <span className="bytelyx-footer__heading bg-clip-text py-2 text-transparent">
               Services
             </span>
           </h4>
-
           <nav className="space-y-4 text-sm font-medium">
-            <Link to="/services#business-automation" className="hover:text-[#05C3DE] text-white/80 block transition">
+            <Link to="/services" className="bytelyx-footer__nav-link block transition">
               Digital Marketing
             </Link>
-
-            <Link to="/services#software-development" className="hover:text-[#05C3DE] text-white/80 block transition">
+            <Link to="/projects" className="bytelyx-footer__nav-link block transition">
               Web Development
             </Link>
-
-            <Link to="/services#mobile-development" className="hover:text-[#05C3DE] text-white/80 block transition">
+            <Link to="/projects" className="bytelyx-footer__nav-link block transition">
               Mobile App Development
             </Link>
-
-            <Link to="/services#ui-ux-design" className="hover:text-[#05C3DE] text-white/80 block transition">
+            <Link to="/projects" className="bytelyx-footer__nav-link block transition">
               UI/UX Design
             </Link>
           </nav>
         </div>
       </div>
 
-      {/* Col 4: Interactive 3D ByteLyx Flip Card */}
+      {/* Interactive 3D ByteLyx Flip Card */}
       <div className="group [perspective:1000px] col-span-full min-h-56 lg:col-span-1 cursor-pointer">
-        <div className="relative h-full min-h-56 w-full rounded-2xl transition-all duration-1000 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] shadow-xl">
-
+        <div className="relative h-full min-h-56 w-full rounded-2xl transition-all duration-1000 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
           {/* Card Front */}
-          <div className="rounded-3xl border border-white/10 bg-[#0A141E] p-6 backdrop-blur-xl absolute inset-0 overflow-hidden [backface-visibility:hidden] grid place-items-center">
-
+          <div className="bytelyx-footer__card rounded-3xl border p-6 backdrop-blur-xl absolute inset-0 overflow-hidden [backface-visibility:hidden] grid place-items-center">
             {/* Glow */}
-            <div className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#05c5de]/15 blur-3xl" />
-
+            <div className="bytelyx-footer__card-glow pointer-events-none absolute left-1/2 top-1/2 -z-0 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl" />
             {/* Inner Border Glow */}
-            <div
-              className="pointer-events-none absolute inset-0 rounded-3xl border border-transparent opacity-80"
-              style={{
-                background:
-                  'linear-gradient(#0A141E, #0A141E) padding-box, linear-gradient(135deg, #307FE2, #05c5de, transparent 75%) border-box',
-              }}
-            />
-
+            <div className="bytelyx-footer__card-border pointer-events-none absolute inset-0 rounded-3xl border border-transparent opacity-80" />
             {/* Local Logo + ByteLyx Name */}
             <div className="relative z-10 flex flex-col items-center justify-center gap-4 text-center">
               <div className="flex items-center justify-center gap-3">
@@ -176,30 +125,20 @@ export function Footer() {
                   alt="ByteLyx Logo"
                   className="h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
                 />
-
-                <span className="text-2xl font-bold tracking-wide text-white">
+                <span className="bytelyx-footer__card-title text-2xl font-bold tracking-wide">
                   ByteLyx
                 </span>
               </div>
-
-              <span className="text-xs text-white/60 font-light">
+              <span className="bytelyx-footer__card-subtitle text-xs font-light">
                 Build What's Next
               </span>
             </div>
           </div>
 
           {/* Card Back: Contact Information */}
-          <div className="border border-white/10 bg-[#0A141E] backdrop-blur-xl rounded-3xl p-5 text-sm absolute inset-0 overflow-hidden [backface-visibility:hidden] [transform:rotateY(180deg)] flex flex-col justify-center">
-
+          <div className="bytelyx-footer__card border backdrop-blur-xl rounded-3xl p-5 text-sm absolute inset-0 overflow-hidden [backface-visibility:hidden] [transform:rotateY(180deg)] flex flex-col justify-center">
             {/* Inner Border Glow */}
-            <div
-              className="pointer-events-none absolute inset-0 rounded-3xl border border-transparent opacity-80"
-              style={{
-                background:
-                  'linear-gradient(#0A141E, #0A141E) padding-box, linear-gradient(135deg, #307FE2, #05c5de, transparent 75%) border-box',
-              }}
-            />
-
+            <div className="bytelyx-footer__card-border pointer-events-none absolute inset-0 rounded-3xl border border-transparent opacity-80" />
             {/* Background Grid */}
             <img
               src="/GRID.svg"
@@ -207,31 +146,20 @@ export function Footer() {
               aria-hidden="true"
               className="pointer-events-none absolute end-0 top-0 w-full max-w-md p-4 opacity-25"
             />
-
             <div className="relative z-10 space-y-2">
-              <h4 className="text-base font-bold text-white tracking-wide">
+              <h4 className="bytelyx-footer__contact-heading text-base font-bold tracking-wide">
                 Get in touch
               </h4>
-
-              <a
-                href="tel:+918592943588"
-                className="hover:text-[#05C3DE] transition font-medium text-xs block text-white/80"
-              >
+              <a href="tel:+918592943588" className="bytelyx-footer__contact-link transition font-medium text-xs block">
                 +91-8592943588
               </a>
-
-              <a
-                href="mailto:info@bytelyx.com"
-                className="hover:text-[#05C3DE] transition font-medium text-xs block text-white/80 break-words"
-              >
-                info@bytekyx@gmail.com
+              <a href="mailto:info.bytelyx@gmail.com" className="bytelyx-footer__contact-link transition font-medium text-xs block break-words">
+                info.bytelyx@gmail.com
               </a>
-
-              <address className="block not-italic text-xs text-white/70 leading-relaxed pt-1">
+              <address className="bytelyx-footer__address block not-italic text-xs leading-relaxed pt-1">
                 Kozhikode
               </address>
-
-              <address className="block not-italic text-xs text-white/70 leading-relaxed">
+              <address className="bytelyx-footer__address block not-italic text-xs leading-relaxed">
                 Kerala
               </address>
             </div>
@@ -240,10 +168,9 @@ export function Footer() {
       </div>
 
       {/* Bottom Copyright */}
-      <div className="col-span-full flex flex-wrap justify-center items-center gap-1 py-8 border-t border-white/10 mt-12 text-xs text-center text-white/60">
+      <div className="bytelyx-footer__copyright col-span-full flex flex-wrap justify-center items-center gap-1 py-8 border-t mt-12 text-xs text-center">
         <p>© 2026 ByteLyx. All rights reserved.</p>
       </div>
-
     </footer>
   );
 }

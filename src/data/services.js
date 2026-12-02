@@ -1,146 +1,234 @@
-export const servicesData = [
+import businessAutomationImage from '../assets/Business.png';
+import uiUxDesignImage from '../assets/ui.png';
+import softwareDevelopment from '../assets/softwaredevelopment.png';
+import mobileApp from '../assets/mobileapp.png';
+
+export const CODE_EDITOR_LINES = [
   {
-    id: 'custom-software-development',
-    number: '01',
-    title: 'Custom Software Development',
-    tagline: 'Tailored digital solutions engineered for complex business logic and high throughput.',
-    description: 'We architect and build bespoke software systems engineered from the ground up to solve complex operational challenges, optimize internal workflows, and scale effortlessly with business growth.',
-    technologies: ['TypeScript', 'Node.js', 'Python / FastAPI', 'PostgreSQL', 'Docker', 'Kubernetes', 'Redis'],
-    capabilities: [
-      'Bespoke software architecture engineered for proprietary workflows',
-      'Microservices infrastructure with decoupled, resilient services',
-      'Fault-tolerant data processing pipelines and event-driven backends',
-      'Extensive automated testing, continuous integration, and clean code governance'
-    ],
-    bentoSpan: 'col-span-1 md:col-span-2 lg:col-span-2',
-    accentColor: '#863bff',
-    iconName: 'Code2',
-    stats: 'Enterprise Scalability'
+    lineNumber: 1,
+    tokens: [{ text: '// Welcome to ByteLyx', color: '#7B8491' }],
   },
   {
-    id: 'web-application-development',
-    number: '02',
-    title: 'Web Application Development',
-    tagline: 'Modern, high-performance web applications with instantaneous sub-80ms response times.',
-    description: 'We develop modern web platforms utilizing cutting-edge frontend frameworks and distributed edge runtimes to deliver exceptional speed, search visibility, and flawless user experiences across all devices.',
-    technologies: ['React 19', 'Next.js 14', 'TypeScript', 'Tailwind CSS', 'GraphQL', 'RESTful APIs', 'Vercel / AWS'],
-    capabilities: [
-      'Server-side rendered and static web applications with edge acceleration',
-      'Real-time collaborative interfaces and WebSockets telemetry',
-      'Complex dashboard portals, data visualizations, and administrative suites',
-      'Rigorous Web Vitals optimization and accessibility compliance (WCAG 2.1)'
+    lineNumber: 2,
+    tokens: [
+      { text: 'const', color: '#EC4899' },
+      { text: ' idea = ', color: '#E5E7EB' },
+      { text: '"Your bold idea"', color: '#7DD3FC' },
+      { text: ';', color: '#E5E7EB' },
     ],
-    bentoSpan: 'col-span-1 md:col-span-1 lg:col-span-1',
-    accentColor: '#47bfff',
-    iconName: 'Layout',
-    stats: 'Sub-80ms Edge Speed'
   },
   {
-    id: 'mobile-app-development',
-    number: '03',
-    title: 'Mobile Application Development',
-    tagline: 'Cross-platform iOS and Android applications with 60fps native touch mechanics.',
-    description: 'We engineer intuitive mobile experiences that combine native performance, fluid gesture ergonomics, and offline-first data synchronization across iOS and Android ecosystems.',
-    technologies: ['React Native', 'Flutter', 'Swift', 'Kotlin', 'Expo EAS', 'GraphQL', 'SQLite'],
-    capabilities: [
-      'Unified cross-platform codebases delivering 60fps native touch fluidity',
-      'Offline-first architecture with automatic background synchronization',
-      'Biometric authentication, camera telemetry, and hardware integrations',
-      'Automated App Store and Google Play deployment pipelines'
+    lineNumber: 3,
+    tokens: [
+      { text: 'const', color: '#EC4899' },
+      { text: ' team = ', color: '#E5E7EB' },
+      { text: 'buildTeam', color: '#818CF8' },
+      { text: '([', color: '#E5E7EB' },
+      { text: '"Design"', color: '#7DD3FC' },
+      { text: ', ', color: '#E5E7EB' },
+      { text: '"Development"', color: '#7DD3FC' },
+      { text: ', ', color: '#E5E7EB' },
+      { text: '"AI"', color: '#7DD3FC' },
+      { text: ', ', color: '#E5E7EB' },
+      { text: '"Cloud"', color: '#7DD3FC' },
+      { text: ']);', color: '#E5E7EB' },
     ],
-    bentoSpan: 'col-span-1 md:col-span-1 lg:col-span-1',
-    accentColor: '#7e14ff',
-    iconName: 'Smartphone',
-    stats: '60fps Native Feel'
+  },
+  {
+    lineNumber: 4,
+    tokens: [
+      { text: 'const', color: '#EC4899' },
+      { text: ' product = ', color: '#E5E7EB' },
+      { text: 'launchProduct', color: '#818CF8' },
+      { text: '({', color: '#E5E7EB' },
+    ],
+  },
+  {
+    lineNumber: 5,
+    tokens: [{ text: '  idea,', color: '#E5E7EB' }],
+  },
+  {
+    lineNumber: 6,
+    tokens: [
+      { text: '  strategy', color: '#D9A441' },
+      { text: ': ', color: '#E5E7EB' },
+      { text: 'defineStrategy', color: '#818CF8' },
+      { text: '(idea),', color: '#E5E7EB' },
+    ],
+  },
+  {
+    lineNumber: 7,
+    tokens: [
+      { text: '  design', color: '#D9A441' },
+      { text: ': ', color: '#E5E7EB' },
+      { text: 'craftUI', color: '#818CF8' },
+      { text: '(idea),', color: '#E5E7EB' },
+    ],
+  },
+  {
+    lineNumber: 8,
+    tokens: [
+      { text: '  code', color: '#D9A441' },
+      { text: ': ', color: '#E5E7EB' },
+      { text: 'writeCleanCode', color: '#818CF8' },
+      { text: '(),', color: '#E5E7EB' },
+    ],
+  },
+  {
+    lineNumber: 9,
+    tokens: [
+      { text: '  deploy', color: '#D9A441' },
+      { text: ': ', color: '#E5E7EB' },
+      { text: 'toCloud', color: '#818CF8' },
+      { text: '(', color: '#E5E7EB' },
+      { text: '"AWS"', color: '#7DD3FC' },
+      { text: ')', color: '#E5E7EB' },
+    ],
+  },
+  {
+    lineNumber: 10,
+    tokens: [{ text: '});', color: '#E5E7EB' }],
+  },
+  {
+    lineNumber: 11,
+    tokens: [{ text: 'if (product.success) {', color: '#6D7785' }],
+  },
+  {
+    lineNumber: 12,
+    tokens: [
+      { text: '  console.log(', color: '#6D7785' },
+      { text: '"🚀 Your product is live – powered by ByteLyx."', color: '#244C63' },
+      { text: ');', color: '#6D7785' },
+    ],
+  },
+  {
+    lineNumber: 13,
+    tokens: [{ text: '}', color: '#293746' }],
+  },
+];
+
+export const SERVICES_LIST = [
+  {
+    id: 'business-automation',
+    icon: 'cpu',
+    title: 'Business Automation',
+    description:
+      "ByteLyx empowers businesses by automating manual, time-consuming workflows through custom software, integrations, and AI-driven systems. Whether you're streamlining internal operations, digitizing processes, or connecting your existing tools—we help you save time, cut costs, and scale smarter.",
+    image: businessAutomationImage,
+    imageAlt: 'Business Automation',
+    iconClass:
+      'border border-blue-400/60 bg-gradient-to-br from-blue-500/30 to-indigo-800/60 text-blue-300',
+    glowClass:
+      'inset-4 rounded-full bg-blue-500/10 blur-3xl transition-all duration-700 group-hover:scale-110 group-hover:bg-cyan-400/20',
+    imageClass:
+      'relative block h-[160px] w-full max-w-[240px] object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.25)] transition-all duration-700 ease-out group-hover:scale-110 group-hover:-translate-y-2',
   },
   {
     id: 'ui-ux-design',
-    number: '04',
+    icon: 'sparkles',
     title: 'UI/UX Design',
-    tagline: 'Design systems, interactive prototypes, and human-centered digital experiences.',
-    description: 'We merge cognitive ergonomics, brand narrative, and clean visual typography to craft digital interfaces that make complex enterprise workflows intuitive, effortless, and memorable.',
-    technologies: ['Figma', 'Design Systems', 'Interactive Prototyping', 'Design Tokens', 'User Research', 'Micro-Interactions'],
-    capabilities: [
-      'Comprehensive user journey mapping and low-to-high fidelity wireframing',
-      'Tokenized design systems built for scalable multi-team engineering',
-      'Interactive motion prototypes with precise developer specification',
-      'Usability testing, accessibility audits, and cognitive load reduction'
-    ],
-    bentoSpan: 'col-span-1 md:col-span-2 lg:col-span-2',
-    accentColor: '#863bff',
-    iconName: 'Palette',
-    stats: 'Award-Grade Systems'
+    description:
+      'We craft seamless, visually stunning, and user-friendly interfaces tailored for both web and mobile platforms. Our philosophy harmonizes innovation with practicality, ensuring that every digital product we create is not only aesthetically pleasing but also incredibly easy to navigate and interact with.',
+    image: uiUxDesignImage,
+    imageAlt: 'UI/UX Design',
+    iconClass:
+      'border border-cyan-400/60 bg-gradient-to-br from-cyan-400/20 to-blue-700/50 text-cyan-300',
+    glowClass:
+      'inset-2 rounded-full bg-cyan-500/10 blur-3xl transition-all duration-700 group-hover:scale-110 group-hover:bg-blue-500/20',
+    imageClass:
+      'relative h-auto max-h-[180px] w-full max-w-[220px] object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.25)] transition-all duration-700 ease-out group-hover:scale-110 group-hover:-translate-y-2 group-hover:rotate-1',
   },
   {
-    id: 'ai-automation-solutions',
-    number: '05',
-    title: 'AI & Automation Solutions',
-    tagline: 'LLM integrations, autonomous AI agents, and intelligent workflow automation.',
-    description: 'We implement practical artificial intelligence and automation into existing business operations, deploying autonomous agents and retrieval-augmented systems to eliminate repetitive manual overhead.',
-    technologies: ['OpenAI / Anthropic APIs', 'LangChain', 'LlamaIndex', 'Vector DBs (Pinecone)', 'Python', 'PyTorch'],
-    capabilities: [
-      'Autonomous multi-agent workflows executing complex business logic',
-      'Enterprise RAG pipelines with private semantic search embeddings',
-      'Automated data extraction, document classification, and summary generation',
-      'Predictive analytics and anomaly detection models'
-    ],
-    bentoSpan: 'col-span-1 md:col-span-2 lg:col-span-2',
-    accentColor: '#47bfff',
-    iconName: 'Cpu',
-    stats: 'Autonomous Workflows'
+    id: 'mobile-app-development',
+    icon: 'layers',
+    title: 'Mobile App Development',
+    description:
+      'ByteLyx specializes in crafting scalable and high-performance mobile applications for both iOS and Android platforms. We take your ideas from initial concept to successful launch, ensuring each app is technically robust, visually stunning, and optimized for performance and user experience.',
+    image: mobileApp,
+    imageAlt: 'Mobile App Development',
+    iconClass:
+      'border border-violet-400/60 bg-gradient-to-br from-violet-500/30 to-indigo-700/60 text-violet-300 group-hover:shadow-[0_0_20px_rgba(139,92,246,0.35)]',
+    glowClass:
+      'inset-2 rounded-full bg-violet-500/10 blur-3xl transition-all duration-700 group-hover:scale-110 group-hover:bg-blue-500/20',
+    imageClass:
+      'relative h-auto max-h-[180px] w-full max-w-[220px] object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.25)] transition-all duration-700 ease-out group-hover:scale-110 group-hover:-translate-y-2 group-hover:rotate-1',
   },
   {
-    id: 'cloud-solutions-api-integration',
-    number: '06',
-    title: 'Cloud Solutions & API Integration',
-    tagline: 'Scalable cloud infrastructure, third-party integrations, and microservices.',
-    description: 'We design and manage resilient cloud environments and secure API gateways, ensuring seamless communication between third-party SaaS services, databases, and core application servers.',
-    technologies: ['AWS / GCP', 'Docker', 'Kubernetes', 'Terraform', 'GraphQL', 'REST Gateways', 'Kafka'],
-    capabilities: [
-      'Infrastructure as Code (IaC) with automated multi-environment provisioning',
-      'High-throughput API gateway development and rate-limited integrations',
-      'Zero-downtime CI/CD deployment pipelines and automated rollbacks',
-      'Comprehensive distributed logging, APM telemetry, and cloud cost optimization'
-    ],
-    bentoSpan: 'col-span-1 md:col-span-1 lg:col-span-1',
-    accentColor: '#863bff',
-    iconName: 'Cloud',
-    stats: '99.98% High Availability'
+    id: 'software-development',
+    icon: 'code2',
+    title: 'Software Development',
+    description:
+      'At ByteLyx, we create everything from intuitive internal dashboards to comprehensive platforms that are reliable, secure, and scalable. Our team uses modern technology stacks, clean coding practices, and agile development methodologies to deliver software solutions tailored to your business needs.',
+    image: softwareDevelopment,
+    imageAlt: 'Software Development',
+    iconClass:
+      'border border-cyan-400/60 bg-gradient-to-br from-cyan-400/20 to-blue-700/50 text-cyan-300',
+    glowClass:
+      'inset-2 rounded-full bg-cyan-500/10 blur-3xl transition-all duration-700 group-hover:scale-110 group-hover:bg-blue-500/20',
+    imageClass:
+      'relative h-auto max-h-[180px] w-full max-w-[220px] object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.25)] transition-all duration-700 ease-out group-hover:scale-110 group-hover:-translate-y-2 group-hover:-rotate-1',
+  },
+];
+
+export const SERVICE_FAQS = [
+  {
+    question: 'What services does ByteLyx offer?',
+    answer:
+      'ByteLyx offers business automation, UI/UX design, mobile app development, and custom software development to help businesses build efficient digital solutions.',
   },
   {
-    id: 'enterprise-software-solutions',
-    number: '07',
-    title: 'Enterprise Software Solutions',
-    tagline: 'Secure, compliant, and multi-tenant architectures for growing organizations.',
-    description: 'We deliver enterprise-grade digital systems equipped with strict role-based access control, comprehensive compliance posture (SOC2, HIPAA, GDPR), and multi-tenant isolation.',
-    technologies: ['Enterprise Java / Node', 'PostgreSQL', 'Redis', 'OAuth2 / SAML SSO', 'Vault', 'Audit Pipelines'],
-    capabilities: [
-      'Multi-tenant data partitioning with tenant-level encryption keys',
-      'Single Sign-On (SAML 2.0 / OIDC) and granular RBAC authorization rules',
-      'Immutable audit logging and regulatory compliance hardening',
-      'High-availability database clustering and automated disaster recovery'
-    ],
-    bentoSpan: 'col-span-1 md:col-span-1 lg:col-span-1',
-    accentColor: '#7e14ff',
-    iconName: 'ShieldCheck',
-    stats: 'SOC2 & HIPAA Ready'
+    question: 'How can business automation help my company?',
+    answer:
+      'Business automation can reduce repetitive manual work, minimize errors, improve productivity, and streamline workflows using custom software, integrations, and AI-driven systems.',
   },
   {
-    id: 'software-maintenance-support',
-    number: '08',
-    title: 'Software Maintenance & Support',
-    tagline: 'Continuous monitoring, performance tuning, security patches, and SLA support.',
-    description: 'We provide ongoing technical stewardship for mission-critical software, conducting proactive dependency upgrades, security audits, performance profiling, and guaranteed uptime response.',
-    technologies: ['24/7 Monitoring', 'Datadog / Prometheus', 'Security Patching', 'Code Audits', 'Sentry', 'Telemetry'],
-    capabilities: [
-      'Proactive security vulnerability scanning and continuous patching',
-      'Application performance profiling and database query optimization',
-      '24/7 automated uptime telemetry and rapid incident triage',
-      'Scheduled architectural reviews and long-term technical debt prevention'
-    ],
-    bentoSpan: 'col-span-1 md:col-span-2 lg:col-span-2',
-    accentColor: '#47bfff',
-    iconName: 'Wrench',
-    stats: 'Dedicated Stewardship'
-  }
+    question: 'Can you automate our existing business processes?',
+    answer:
+      'Yes. We can understand your current workflows and explore suitable automation solutions and integrations based on your business requirements and existing tools.',
+  },
+  {
+    question: 'Do you design websites and mobile app interfaces?',
+    answer:
+      'Yes. Our UI/UX design service focuses on intuitive layouts, user-friendly navigation, consistent visual design, and smooth experiences across web and mobile platforms.',
+  },
+  {
+    question: 'Will my website or app work on different devices?',
+    answer:
+      'We consider responsive layouts and different screen sizes during design and development, helping your digital product deliver a consistent experience across supported devices.',
+  },
+  {
+    question: 'Do you develop apps for both Android and iOS?',
+    answer:
+      'We provide mobile app development for Android and iOS. The recommended approach and supported features depend on your project requirements and technical needs.',
+  },
+  {
+    question: 'Can you develop a custom mobile app for my business idea?',
+    answer:
+      'Yes. We can discuss your idea, target users, required features, and business goals to plan a mobile application suited to your needs.',
+  },
+  {
+    question: 'What types of custom software can you build?',
+    answer:
+      'We can develop tailored digital solutions such as business dashboards, internal tools, workflow platforms, and other web-based software based on your requirements.',
+  },
+  {
+    question: 'Can you integrate new software with our existing tools?',
+    answer:
+      'Integration possibilities depend on the tools, APIs, and systems involved. We assess your existing setup to identify practical ways to connect systems and improve workflows.',
+  },
+  {
+    question: 'Will the software be scalable as my business grows?',
+    answer:
+      'We consider maintainability, architecture, performance, and future requirements during development so the solution can be designed to support your expected growth.',
+  },
+  {
+    question: 'How much does a project with ByteLyx cost?',
+    answer:
+      'Pricing depends on the project scope, complexity, features, integrations, and timeline. Share your requirements with us so we can discuss a suitable solution and estimate.',
+  },
+  {
+    question: 'How do I start a project with ByteLyx?',
+    answer:
+      'Contact our team and explain your idea, business goals, and required features. We can discuss your needs, explore possible solutions, and determine the next steps together.',
+  },
 ];

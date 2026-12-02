@@ -1,11 +1,10 @@
-import React, { useLayoutEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Check, ExternalLink } from 'lucide-react';
 import { projectsData } from '../data/projectsData';
-import { ReadyToStart } from '../components/ReadyToStart';
-import './ProjectView.css';
+import Ctafinal from '../components/Ctafinal.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -90,6 +89,38 @@ function normalizeTimelineRows(rawTimeline) {
   return rows;
 }
 
+function resetScrollHard() {
+  if (typeof window === 'undefined') return;
+
+  if ('scrollRestoration' in window.history) {
+    window.history.scrollRestoration = 'manual';
+  }
+
+  const html = document.documentElement;
+  const body = document.body;
+  const prevHtmlBehavior = html.style.scrollBehavior;
+  const prevBodyBehavior = body.style.scrollBehavior;
+
+  html.style.scrollBehavior = 'auto';
+  body.style.scrollBehavior = 'auto';
+
+  const lenis = window.lenis;
+  if (lenis) {
+    if (typeof lenis.stop === 'function') lenis.stop();
+    if (typeof lenis.scrollTo === 'function') {
+      lenis.scrollTo(0, { immediate: true, force: true });
+    }
+    if (typeof lenis.start === 'function') lenis.start();
+  }
+
+  window.scrollTo(0, 0);
+  html.scrollTop = 0;
+  body.scrollTop = 0;
+
+  html.style.scrollBehavior = prevHtmlBehavior;
+  body.style.scrollBehavior = prevBodyBehavior;
+}
+
 function OutcomeIcon({ type }) {
   switch (type) {
     case 'transfers':
@@ -155,7 +186,7 @@ const OUTCOME_ICON_ORDER = ['transfers', 'rocket', 'globe', 'design'];
 
 export function ProjectView() {
   const { name } = useParams();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const pageRef = useRef(null);
   const timelineScrollRef = useRef(null);
   const dragStateRef = useRef({
@@ -173,25 +204,31 @@ export function ProjectView() {
   );
 
   useLayoutEffect(() => {
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
-
-    if (window.lenis && typeof window.lenis.scrollTo === 'function') {
-      window.lenis.scrollTo(0, { immediate: true, force: true });
-    } else {
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-    }
-
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-
-    const rafId = requestAnimationFrame(() => {
+    resetScrollHard();
+    const raf1 = requestAnimationFrame(() => {
+      resetScrollHard();
       ScrollTrigger.refresh();
     });
 
-    return () => cancelAnimationFrame(rafId);
-  }, [pathname, project?.name]);
+    return () => cancelAnimationFrame(raf1);
+  }, [pathname, search, project?.name]);
+
+  useEffect(() => {
+    const t1 = setTimeout(() => {
+      resetScrollHard();
+      ScrollTrigger.refresh();
+    }, 30);
+
+    const t2 = setTimeout(() => {
+      resetScrollHard();
+      ScrollTrigger.refresh();
+    }, 150);
+
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, [pathname, search, project?.name]);
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -619,7 +656,7 @@ export function ProjectView() {
       )}
 
       {/* FINAL CTA */}
-      <ReadyToStart />
+      <Ctafinal />
     </div>
   );
 }

@@ -7,7 +7,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function useLenis() {
   useEffect(() => {
-    // Initialize Lenis smooth scroll
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -15,7 +18,8 @@ export function useLenis() {
       touchMultiplier: 1.5,
     });
 
-    // Synchronize ScrollTrigger with Lenis
+    window.lenis = lenis;
+
     lenis.on('scroll', ScrollTrigger.update);
 
     const tickerCallback = (time) => {
@@ -27,6 +31,9 @@ export function useLenis() {
 
     return () => {
       gsap.ticker.remove(tickerCallback);
+      if (window.lenis === lenis) {
+        delete window.lenis;
+      }
       lenis.destroy();
     };
   }, []);

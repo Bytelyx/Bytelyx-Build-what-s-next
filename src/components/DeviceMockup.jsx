@@ -13,20 +13,14 @@ export function DeviceMockup({
   if (variant === 'showcase') {
     return (
       <div className={`projects-showcase-mockup ${className}`}>
-        <img
-          src={singleImg}
-          alt={alt}
-          draggable="false"
-          onLoad={onImageLoad}
-          className="projects-showcase-image"
-        />
+        <img src={singleImg} alt={alt} draggable="false" onLoad={onImageLoad} className="projects-showcase-image"/>
       </div>
     );
   }
 
   return (
     <div className={`relative w-full max-w-[550px] mx-auto ${className}`}>
-      {/* iMac Frame (Same for all project cards) */}
+      {/* iMac Frame */}
       <img
         src="/images/projects/iMac.svg"
         alt="iMac Frame"

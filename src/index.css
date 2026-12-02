@@ -5699,3 +5699,178 @@ h2 .bytelyx-home__accent-gradient {
 .bytelyx-notfound__copy {
   color: var(--text-muted);
 }
+
+/* Glossy Glassmorphic Pill Button */
+.glass-pill-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 9px 10px 9px 28px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(155, 155, 155, 0.14) 49%,
+    rgba(75, 75, 75, 0.24) 51%,
+    rgba(200, 200, 200, 0.26) 100%
+  ) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 20px 36px -8px rgba(0, 0, 0, 0.72),
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.88),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.45),
+    inset 0 0 14px rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Upper curved glass reflection */
+.glass-pill-btn .glass-shine {
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  right: 6px;
+  height: 48%;
+  border-radius: 9999px 9999px 45% 45% / 9999px 9999px 28% 28%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.15) 68%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Specular rim glints */
+.glass-pill-btn .rim-glint {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.glass-pill-btn .rim-glint.top-left {
+  top: 4px;
+  left: 18px;
+  width: 26px;
+  height: 12px;
+  transform: rotate(-18deg);
+}
+
+.glass-pill-btn .rim-glint.bottom-right {
+  bottom: 1px;
+  right: 54px;
+  width: 65px;
+  height: 8px;
+}
+
+/* Button Text */
+.glass-pill-btn .btn-label {
+  position: relative;
+  z-index: 3;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+/* Outer Metallic Bezel Ring — Locked 1:1 Perfect Circle */
+.glass-pill-btn .glass-orb {
+  position: relative;
+  z-index: 3;
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  min-height: 46px !important;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  border-radius: 50% !important;
+  padding: 3.5px !important;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(
+    from 210deg,
+    #7a7a7a 0deg,
+    #ffffff 55deg,
+    #525252 125deg,
+    #f5f5f5 200deg,
+    #404040 280deg,
+    #e5e5e5 335deg,
+    #7a7a7a 360deg
+  );
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Inner White Glossy Sphere */
+.glass-pill-btn .orb-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #ffffff 0%,
+    #f4f4f6 45%,
+    #cfd1d6 82%,
+    #9ca0a8 100%
+  );
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 1),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* Thick Dark Chevron Icon */
+.glass-pill-btn .orb-inner svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: #262626;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.8));
+  transition: transform 0.28s ease;
+}
+
+/* Hover & Active States */
+.glass-pill-btn:hover {
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 22px 40px -8px rgba(0, 0, 0, 0.8),
+    0 0 20px rgba(255, 255, 255, 0.16),
+    inset 0 1.5px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 5px rgba(255, 255, 255, 0.6);
+}
+
+.glass-pill-btn:hover .glass-orb {
+  transform: scale(1.06);
+}
+
+.glass-pill-btn:hover .orb-inner svg {
+  transform: translateX(2px);
+}
+
+.glass-pill-btn:active .glass-orb {
+  transform: scale(0.96);
+}

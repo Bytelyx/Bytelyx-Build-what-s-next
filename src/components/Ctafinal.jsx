@@ -58,16 +58,23 @@ export default function Ctafinal() {
         <div className="r">
           <button
             type="button"
-            className="btn"
+            className="glass-pill-btn"
             id="btn"
             ref={btnRef}
             onClick={handleContactClick}
           >
-            Start a project
-            <span className="dot">
-              <svg viewBox="0 0 24 24">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
+            <span className="glass-shine" aria-hidden="true"></span>
+            <span className="rim-glint top-left" aria-hidden="true"></span>
+            <span className="rim-glint bottom-right" aria-hidden="true"></span>
+
+            <span className="btn-label">Start a project</span>
+
+            <span className="glass-orb">
+              <span className="orb-inner">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              </span>
             </span>
           </button>
           <span className="note">Free consultation · Reply within 24 hours</span>
